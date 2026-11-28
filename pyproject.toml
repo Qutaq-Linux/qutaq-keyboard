@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qutaq-keyboard"
+version = "0.1.0"
+description = "Keyboard settings for Qutaq Desktop and LabWC"
+requires-python = ">=3.10"
+dependencies = ["PyQt6>=6.4"]
+
+[project.scripts]
+qutaq-keyboard = "keyboard:main"
+
+[tool.setuptools]
+py-modules = ["keyboard"]
+
+[tool.setuptools.data-files]
+"share/applications" = ["qutaq-keyboard.desktop"]
+"share/qutaq-keyboard/translations" = ["translations/*.qm"]

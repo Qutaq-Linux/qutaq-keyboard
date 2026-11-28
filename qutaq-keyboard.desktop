@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Keyboard
+Name[ru]=Клавиатура
+Name[uk]=Клавіатура
+Comment=Configure keyboard settings
+Exec=qutaq-keyboard
+TryExec=qutaq-keyboard
+Icon=preferences-desktop-keyboard
+Terminal=false
+StartupNotify=true
+Categories=Settings;HardwareSettings;
