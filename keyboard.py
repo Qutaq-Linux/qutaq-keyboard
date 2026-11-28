@@ -21,6 +21,8 @@ def install_translations(app):
         app.installTranslator(qt_translator)
     translator = QTranslator(app)
     for directory in (Path(__file__).resolve().parent / 'translations',
+                      Path(sys.prefix) / 'share/qutaq-keyboard/translations',
+                      Path('/usr/local/share/qutaq-keyboard/translations'),
                       Path('/usr/share/qutaq-keyboard/translations')):
         if translator.load(locale, 'keyboard', '_', str(directory)):
             app.installTranslator(translator)
@@ -377,14 +379,20 @@ class Window(QMainWindow):
             QMessageBox.critical(self, QCoreApplication.translate('KeyboardSettings', 'Error'), str(exc))
 
 
-if __name__ == '__main__':
+def main():
     app = QApplication(sys.argv)
+    app.setDesktopFileName('qutaq-keyboard')
+    app.setApplicationName('Qutaq Keyboard')
     translators = install_translations(app)
     app.setWindowIcon(QIcon.fromTheme("preferences-desktop-keyboard", QIcon.fromTheme("input-keyboard")))
     try:
         window = Window()
     except (OSError, ValueError, ET.ParseError) as exc:
         QMessageBox.critical(None, QCoreApplication.translate('KeyboardSettings', 'Configuration error'), str(exc))
-        sys.exit(1)
+        return 1
     window.show()
-    sys.exit(app.exec())
+    return app.exec()
+
+
+if __name__ == '__main__':
+    sys.exit(main())
